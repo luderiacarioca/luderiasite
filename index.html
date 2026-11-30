@@ -38,8 +38,55 @@ a{text-decoration:none;color:inherit;}
 
 .wrap{max-width:1100px;margin:auto;padding:24px}
 
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:46px}
+.site-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px 28px;
+  padding:10px 20px;
+  border:1px solid var(--line);
+  border-bottom:2px solid var(--orange);
+  border-radius:14px;
+  background:var(--blue2);
+}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand small{color:var(--muted)}
+.site-nav{display:flex;align-items:center;gap:4px}
+.site-nav-item{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding:6px 10px;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:var(--text);
+  font:inherit;
+  font-size:.875rem;
+  font-weight:700;
+  line-height:1.25;
+  text-align:center;
+  cursor:pointer;
+}
+.site-nav-item:hover,.site-nav-item:focus-visible{
+  color:#ffb366;
+  border-bottom-color:var(--orange);
+}
+.site-nav-item:focus-visible{outline:2px solid #ffb366;outline-offset:2px}
+@media(max-width:820px){
+  .site-header{align-items:stretch;flex-direction:column;gap:8px;padding:10px 14px}
+  .site-nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 8px;
+    border-top:1px solid var(--line);
+  }
+  .site-nav-item{padding-inline:4px}
+}
 
 .hero{
   display:grid;
@@ -54,14 +101,6 @@ a{text-decoration:none;color:inherit;}
   border-radius:var(--radius);
   padding:24px;
   backdrop-filter:blur(10px);
-}
-
-/* BOTÕES */
-.buttons{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:18px 0;
 }
 
 .btn{
@@ -463,13 +502,21 @@ a{text-decoration:none;color:inherit;}
 
 <div class="wrap">
 
-  <div class="brand">
-    <img src="assets/logo-luderia.png">
-    <div>
-      <strong>Luderia Carioca</strong><br>
-      <small>Rua do Catete, 62 — RJ</small>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/logo-luderia.png" alt="">
+      <div>
+        <strong>Luderia Carioca</strong><br>
+        <small>Rua do Catete, 62 — RJ</small>
+      </div>
     </div>
-  </div>
+    <nav class="site-nav" aria-label="Menu principal">
+      <button class="site-nav-item" type="button" onclick="openMenu()" aria-controls="menuModal">Cardápio</button>
+      <a class="site-nav-item" href="http://luderiacarioca.acervodejogos.com.br" target="_blank" rel="noopener noreferrer">Acervo de jogos</a>
+      <a class="site-nav-item" href="https://maps.app.goo.gl/XU7Xuym5vxjvWXQm8" target="_blank" rel="noopener noreferrer">Como chegar</a>
+      <button class="site-nav-item" type="button" id="openFamilyRules" aria-haspopup="dialog" aria-controls="familyRules"><span aria-hidden="true">🧒</span> <span>Orientação sobre crianças</span></button>
+    </nav>
+  </header>
 
   <div id="eventAlert" class="event-alert" role="alert">
     <span class="event-alert-icon" aria-hidden="true">!</span>
@@ -486,13 +533,6 @@ a{text-decoration:none;color:inherit;}
         e cada risada vira memória. Na Luderia Carioca, o universo dos jogos de tabuleiro
         encontra o aconchego de uma lanchonete irresistível — criando experiências lúdicas reais, que parecem sonho! Vem jogar, comer e viver algo que você vai querer repetir.
       </p>
-
-      <div class="buttons">
-        <button class="btn" onclick="openMenu()">🍔 Ver cardápio</button>
-        <a class="btn" href="http://luderiacarioca.acervodejogos.com.br" target="_blank">🎲 Acervo de jogos</a>
-        <a class="btn" href="https://maps.app.goo.gl/XU7Xuym5vxjvWXQm8" target="_blank">📍 Como chegar</a>
-        <button class="btn" type="button" id="openFamilyRules" aria-haspopup="dialog" aria-controls="familyRules"><span aria-hidden="true">🧒</span> Orientação sobre crianças</button>
-      </div>
 
       <div class="gallery">
         <img src="assets/padrao.webp" onclick="openImg(this.src)">
