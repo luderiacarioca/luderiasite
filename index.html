@@ -185,9 +185,10 @@ a{text-decoration:none;color:inherit;}
 .table-availability{
   display:none;
   align-items:center;
+  justify-content:center;
   flex-wrap:wrap;
   gap:8px 10px;
-  margin:0 0 14px;
+  margin:10px 0 0;
   padding:12px 14px;
   border:1px solid rgba(255,132,0,.38);
   border-radius:12px;
@@ -198,7 +199,6 @@ a{text-decoration:none;color:inherit;}
   line-height:1.35;
 }
 .availability-question{
-  width:100%;
   color:#ffad4d;
   font-size:11px;
   font-weight:950;
@@ -214,6 +214,7 @@ a{text-decoration:none;color:inherit;}
   box-shadow:0 0 0 3px rgba(74,222,128,.1);
 }
 .availability-count{color:#fff;font-weight:800}
+.availability-totals{display:inline-flex;align-items:center;gap:8px}
 .availability-separator{opacity:.4}
 
 /* AVISO TEMPORARIO — CAMPEONATO ACARAJE EM 26/11/2026 */
@@ -552,6 +553,15 @@ a{text-decoration:none;color:inherit;}
     </nav>
   </header>
 
+  <div id="tableAvailability" class="table-availability" role="status" aria-live="polite">
+    <strong class="availability-question">TEM MESA?</strong><span class="availability-dot" aria-hidden="true"></span>
+    <span class="availability-totals">
+      <span><span id="freeTables" class="availability-count">—</span> mesas livres</span>
+      <span class="availability-separator" aria-hidden="true">•</span>
+      <span><span id="availableSeats" class="availability-count">—</span> lugares</span>
+    </span>
+  </div>
+
   <div id="eventAlert" class="event-alert" role="alert">
     <span class="event-alert-icon" aria-hidden="true">!</span>
     <div><strong>ATENÇÃO 29/11 — Domingo</strong><br><span>Fechado para evento particular</span></div>
@@ -588,13 +598,6 @@ a{text-decoration:none;color:inherit;}
         </span>
         <span class="tournament-notice-action">INSCREVA-SE</span>
       </a>
-      <div id="tableAvailability" class="table-availability" role="status" aria-live="polite">
-        <strong class="availability-question">TEM MESA?</strong><span class="availability-dot" aria-hidden="true"></span>
-        <span><span id="freeTables" class="availability-count">—</span> mesas livres</span>
-        <span class="availability-separator" aria-hidden="true">•</span>
-        <span><span id="availableSeats" class="availability-count">—</span> lugares</span>
-      </div>
-
       <h3>Horário</h3>
 
       <div class="schedule">
