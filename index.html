@@ -256,6 +256,25 @@ a{text-decoration:none;color:inherit;}
   border:1px solid var(--line);
 }
 
+/* ORIENTAÇÕES PARA RESPONSÁVEIS */
+.family-dialog{
+  box-sizing:border-box;
+  width:min(620px,calc(100% - 32px));
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:clamp(18px,5vw,28px);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--blue2);
+  color:var(--text);
+}
+.family-dialog::backdrop{background:rgba(0,0,0,.72)}
+.family-dialog h2{margin:0 0 12px}
+.family-dialog p,.family-dialog ol{line-height:1.55}
+.family-dialog ol{padding-inline-start:1.6em}
+.family-dialog li+li{margin-top:10px}
+
 /* MODAL CARDÁPIO */
 #menuModal{
   display:none;
@@ -472,6 +491,7 @@ a{text-decoration:none;color:inherit;}
         <button class="btn" onclick="openMenu()">🍔 Ver cardápio</button>
         <a class="btn" href="http://luderiacarioca.acervodejogos.com.br" target="_blank">🎲 Acervo de jogos</a>
         <a class="btn" href="https://maps.app.goo.gl/XU7Xuym5vxjvWXQm8" target="_blank">📍 Como chegar</a>
+        <button class="btn" type="button" id="openFamilyRules" aria-haspopup="dialog" aria-controls="familyRules">Orientações para responsáveis</button>
       </div>
 
       <div class="gallery">
@@ -553,6 +573,20 @@ a{text-decoration:none;color:inherit;}
 
 </div>
 
+<dialog id="familyRules" class="family-dialog" aria-labelledby="familyRulesTitle">
+  <h2 id="familyRulesTitle">Crianças na Luderia</h2>
+  <p>Crianças são muito bem-vindas. Para garantir a segurança dos pequenos e o conforto de todos, a supervisão de um adulto responsável deve ser <strong>direta e contínua</strong> durante toda a permanência na casa.</p>
+  <ol>
+    <li><strong>Até 3 crianças por adulto.</strong> Cada adulto poderá ficar responsável por, no máximo, 3 crianças. O responsável deve permanecer próximo e acompanhá-las em qualquer circunstância.</li>
+    <li><strong>Circulação somente acompanhada.</strong> Não é permitida a circulação de crianças desacompanhadas, incluindo corredores, escadas e outros andares.</li>
+    <li><strong>É terminantemente proibido correr.</strong> Por segurança, crianças não podem correr em nenhum ambiente do estabelecimento, incluindo salões, corredores e escadas.</li>
+    <li><strong>Jogos sempre com um adulto.</strong> Crianças não podem retirar ou devolver jogos nas estantes sem o acompanhamento de um adulto.</li>
+    <li><strong>Jogos somente nas mesas.</strong> Os jogos devem ser utilizados exclusivamente nas mesas. Não é permitido jogar nos corredores, escadas, chão ou demais áreas de circulação.</li>
+  </ol>
+  <p><strong>A supervisão e o cumprimento destas orientações são de responsabilidade dos adultos acompanhantes.</strong></p>
+  <form method="dialog"><button class="btn" type="submit">Fechar</button></form>
+</dialog>
+
 <!-- MODAL CARDÁPIO -->
 <div id="menuModal" onclick="closeMenu()">
   <img src="https://i.postimg.cc/T3qJVwfn/cardapio.jpg">
@@ -574,6 +608,10 @@ a{text-decoration:none;color:inherit;}
 </div>
 
 <script>
+document.getElementById("openFamilyRules").addEventListener("click",()=>{
+  document.getElementById("familyRules").showModal();
+});
+
 function openMenu(){
   document.getElementById("menuModal").style.display="flex";
 }
