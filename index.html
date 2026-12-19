@@ -298,6 +298,15 @@ a{text-decoration:none;color:inherit;}
 }
 .event-alert strong{font-size:17px}
 .event-alert span{font-size:14px}
+.holiday-alert{
+  border-color:#ffb366;
+  background:linear-gradient(120deg,#0b355c,#071f36);
+  box-shadow:0 10px 24px rgba(0,0,0,.23);
+}
+.holiday-alert .event-alert-icon{background:#ffad4d;color:#071f36;font-size:17px}
+.holiday-alert small{display:block;margin-bottom:3px;color:#ffb366;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.holiday-alert strong{display:block;margin-bottom:4px}
+.holiday-alert span:not(.event-alert-icon){font-weight:650}
 .event-closed{
   border-color:rgba(248,113,113,.65)!important;
   background:linear-gradient(135deg,rgba(185,28,28,.42),rgba(127,29,29,.28))!important;
@@ -325,6 +334,12 @@ a{text-decoration:none;color:inherit;}
   background:rgba(255,255,255,.06);
   border:1px solid var(--line);
 }
+.day.extra-opening{
+  gap:8px;
+  border-color:rgba(255,173,77,.55);
+  background:rgba(255,132,0,.14);
+}
+.day.extra-opening strong{color:#ffd2a1;white-space:nowrap}
 
 /* ORIENTAÇÕES PARA RESPONSÁVEIS */
 .family-dialog{
@@ -553,6 +568,15 @@ a{text-decoration:none;color:inherit;}
     </nav>
   </header>
 
+  <div id="holidayAlert" class="event-alert holiday-alert" aria-labelledby="holidayAlertTitle">
+    <span class="event-alert-icon" aria-hidden="true">★</span>
+    <div>
+      <small>Horário especial de dezembro</small>
+      <strong id="holidayAlertTitle">Vamos abrir em dias extras!</strong>
+      <span>21, 22, 28 e 29/12 (segundas e terças), das <b>17h às 23h</b>.</span>
+    </div>
+  </div>
+
   <div id="tableAvailability" class="table-availability" role="status" aria-live="polite">
     <strong class="availability-question">TEM MESA?</strong><span class="availability-dot" aria-hidden="true"></span>
     <span class="availability-totals">
@@ -601,8 +625,8 @@ a{text-decoration:none;color:inherit;}
       <h3>Horário</h3>
 
       <div class="schedule">
-        <div class="day"><span>Segunda</span><strong>Fechado</strong></div>
-        <div class="day"><span>Terça</span><strong>Fechado</strong></div>
+        <div id="mondaySchedule" class="day"><span>Segunda</span><strong>Fechado</strong></div>
+        <div id="tuesdaySchedule" class="day"><span>Terça</span><strong>Fechado</strong></div>
         <div class="day"><span>Quarta</span><strong>17h — 23h</strong></div>
         <div class="day"><span>Quinta</span><strong>17h — 23h</strong></div>
         <div class="day"><span>Sexta</span><strong>16h — 00h</strong></div>
@@ -746,6 +770,23 @@ function isPrivateEventNoticeActive(){
   return today>="2026-11-23" && today<="2026-11-29";
 }
 
+const decemberOpeningDates=["2026-12-21","2026-12-22","2026-12-28","2026-12-29"];
+const decemberOpeningHours=[17,23];
+const decemberNoticeEnd=decemberOpeningDates[3];
+
+function renderDecemberOpenings(today){
+  const active=today.startsWith("2026-12-") && today<=decemberNoticeEnd;
+  document.getElementById("holidayAlert").classList.toggle("is-visible",active);
+
+  const pair=today<=decemberOpeningDates[1] ? decemberOpeningDates.slice(0,2) : decemberOpeningDates.slice(2);
+  [["mondaySchedule","Segunda"],["tuesdaySchedule","Terça"]].forEach(([id,day],index)=>{
+    const row=document.getElementById(id);
+    row.classList.toggle("extra-opening",active);
+    row.firstElementChild.textContent=active ? `${day} · ${pair[index].slice(-2)}/12` : day;
+    row.lastElementChild.textContent=active ? "17h — 23h" : "Fechado";
+  });
+}
+
 function renderPrivateEventNotice(){
   const active=isPrivateEventNoticeActive();
   const eventAlert=document.getElementById("eventAlert");
@@ -774,8 +815,12 @@ function renderTournamentNotice(){
 
 function checkOpen(){
   const now=new Date();
+  const today=saoPauloDateKey();
   const d=now.getDay();
-  const h=now.getHours()+now.getMinutes()/60;
+  const extra=decemberOpeningDates.includes(today);
+  const h=extra ? Number(new Intl.DateTimeFormat("en-GB",{
+    timeZone:"America/Sao_Paulo",hour:"2-digit",hourCycle:"h23"
+  }).format(now)) : now.getHours()+now.getMinutes()/60;
 
   const s={
     0:[14,22],
@@ -789,19 +834,20 @@ function checkOpen(){
 
   const el=document.getElementById("status");
 
-  if(saoPauloDateKey()==="2026-11-29"){
+  if(today==="2026-11-29"){
     el.innerHTML="❌ Fechado para evento particular";
     el.className="status closed";
     return;
   }
 
-  if(!s[d]){
+  const hours=extra ? decemberOpeningHours : s[d];
+  if(!hours){
     el.innerHTML="❌ Fechado hoje";
     el.className="status closed";
     return;
   }
 
-  const [o,c]=s[d];
+  const [o,c]=hours;
 
   if(h>=o && h<c){
     el.innerHTML="🟢 Aberto agora";
@@ -814,10 +860,12 @@ function checkOpen(){
 
 renderPrivateEventNotice();
 renderTournamentNotice();
+renderDecemberOpenings(saoPauloDateKey());
 checkOpen();
 setInterval(()=>{
   renderPrivateEventNotice();
   renderTournamentNotice();
+  renderDecemberOpenings(saoPauloDateKey());
   checkOpen();
 },60000);
 </script>
