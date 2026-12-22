@@ -563,6 +563,12 @@ a{text-decoration:none;color:inherit;}
 .weekly-media{height:165px;overflow:hidden;background:#173950}
 .weekly-media img{display:block;width:100%;height:100%;object-fit:cover}
 .weekly-mesa .weekly-media img{object-position:50% 10%}
+.weekly-mesa.has-risk-it .weekly-media{display:grid;grid-template-columns:1fr 1fr}
+.weekly-mesa.has-risk-it .weekly-media > *{min-width:0;min-height:0}
+.weekly-mesa.has-risk-it .weekly-media img{object-position:50% 20%}
+.weekly-media .risk-it-media{border-left:2px solid #ffad4d;overflow:hidden}
+.weekly-mesa .weekly-media .risk-it-poster{object-position:50% 16%}
+.risk-it-poster{object-view-box:inset(23.4375% 0 20.3125% 0)}
 .weekly-dose .weekly-media img{object-position:50% 80%}
 .weekly-quiz-art{background:radial-gradient(ellipse at 50% 70%,#453467 0,#271d40 65%,#211932 100%)}
 .weekly-quiz-art img{box-sizing:border-box;padding:14px 22px;object-fit:contain}
@@ -570,6 +576,7 @@ a{text-decoration:none;color:inherit;}
 .weekly-day{display:inline-block;color:#ffbf78;font-size:.73rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
 .weekly-card h3{margin:8px 0;font-size:1.25rem;line-height:1.15}
 .weekly-card p{margin:0 0 14px;color:#dce8f3;font-size:.95rem;line-height:1.48}
+.weekly-card .risk-it-note{margin:0 0 8px;color:#ffbf78;font-size:.85rem;line-height:1.35}
 .weekly-card .weekly-note{margin-top:-5px;color:var(--muted);font-size:.78rem}
 .weekly-link{margin-top:auto;padding:8px 11px;border:1px solid #ffad4d7a;border-radius:8px;color:#ffcb92;font-size:.85rem;font-weight:750}
 .weekly-link:hover,.weekly-link:focus-visible{background:#ffad4d;color:#071f36}
@@ -711,11 +718,15 @@ a{text-decoration:none;color:inherit;}
     <h2 id="weeklyEventsTitle">Agenda semanal</h2>
     <p class="weekly-events-intro">Uma noite para jogar, outra para testar seus conhecimentos e uma sexta de happy hour.</p>
     <div class="weekly-events-grid">
-      <article class="weekly-card weekly-mesa">
-        <div class="weekly-media"><img src="assets/mesa-carioca.jpeg" alt="" width="899" height="1599" loading="lazy"></div>
+      <article class="weekly-card weekly-mesa" id="mesaCariocaCard">
+        <div class="weekly-media">
+          <img src="assets/mesa-carioca.jpeg" alt="" width="899" height="1599" loading="lazy">
+          <div class="risk-it-media" data-risk-it hidden><img class="risk-it-poster" src="assets/risk-it-referencia.jpeg" alt="" width="720" height="1600" loading="lazy"></div>
+        </div>
         <div class="weekly-card-body">
           <span class="weekly-day">Quarta-feira · 18h</span>
           <h3>Mesa Carioca</h3>
+          <p class="risk-it-note" data-risk-it hidden><strong>Só em 23/12:</strong> pré-lançamento nacional de <strong>Risk It</strong>.</p>
           <p>É só chegar e jogar! Veio sozinho? A gente te ajuda a encontrar uma mesa. Nunca jogou? Nossa monitoria ensina e a galera ajuda. Iniciantes e veteranos são bem-vindos.</p>
           <p><strong>Entrada gratuita para o evento.</strong></p>
           <a class="weekly-link" href="assets/mesa-carioca.jpeg" aria-haspopup="dialog" aria-controls="eventPoster" data-poster-title="Cartaz da Mesa Carioca" data-poster-alt="Mesa Carioca: mesas abertas para iniciantes e veteranos. Todas as quartas às 18h, na Rua do Catete, 62.">Ver cartaz da Mesa Carioca</a>
@@ -960,16 +971,29 @@ function renderNextQuizEdition(){
   }
 }
 
+function renderRiskItFeature(today){
+  const active=today>="2026-12-22" && today<="2026-12-23";
+  const card=document.getElementById("mesaCariocaCard");
+  card.classList.toggle("has-risk-it",active);
+  card.querySelectorAll("[data-risk-it]").forEach(element=>element.hidden=!active);
+}
+
 renderPrivateEventNotice();
 renderTournamentNotice();
 renderDecemberOpenings(saoPauloDateKey());
 renderNextQuizEdition();
+renderRiskItFeature(saoPauloDateKey());
+const riskItTimeLeft=Date.parse("2026-12-24T00:00:00-03:00")-Date.now();
+if(riskItTimeLeft>0 && riskItTimeLeft<=2147483647){
+  setTimeout(()=>renderRiskItFeature(saoPauloDateKey()),riskItTimeLeft);
+}
 checkOpen();
 setInterval(()=>{
   renderPrivateEventNotice();
   renderTournamentNotice();
   renderDecemberOpenings(saoPauloDateKey());
   renderNextQuizEdition();
+  renderRiskItFeature(saoPauloDateKey());
   checkOpen();
 },60000);
 </script>
