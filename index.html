@@ -716,7 +716,8 @@ a{text-decoration:none;color:inherit;}
           <span class="weekly-day">Quinta-feira · 19h</span>
           <h3>Quiz com Lord of the Quiz</h3>
           <p>Teste seus conhecimentos numa noite de perguntas de variedades e uma rodada temática. Confira o tema e os ingressos da próxima edição com o organizador.</p>
-          <a class="weekly-link" href="https://lordofthequiz.com.br/eventos/lista/" target="_blank" rel="noopener noreferrer">Consultar agenda do quiz</a>
+          <p id="nextQuizEdition" hidden><strong>Próxima edição:</strong> Variedades + Friends, <time datetime="2027-01-07T19:00:00-03:00">07/01, às 19h</time>.</p>
+          <a class="weekly-link" href="https://lordofthequiz.com.br/eventos/lista/" target="_blank" rel="noopener noreferrer">Compre no site oficial</a>
         </div>
       </article>
       <article class="weekly-card weekly-dose">
@@ -919,14 +920,21 @@ function checkOpen(){
   }
 }
 
+function renderNextQuizEdition(){
+  const edition=document.getElementById("nextQuizEdition");
+  edition.hidden=Date.now()>=Date.parse(edition.querySelector("time").dateTime);
+}
+
 renderPrivateEventNotice();
 renderTournamentNotice();
 renderDecemberOpenings(saoPauloDateKey());
+renderNextQuizEdition();
 checkOpen();
 setInterval(()=>{
   renderPrivateEventNotice();
   renderTournamentNotice();
   renderDecemberOpenings(saoPauloDateKey());
+  renderNextQuizEdition();
   checkOpen();
 },60000);
 </script>
