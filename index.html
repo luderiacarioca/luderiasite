@@ -539,6 +539,28 @@ a{text-decoration:none;color:inherit;}
   .event-closed{align-items:flex-start;gap:8px}
   .event-closed strong{max-width:150px}
 }
+/* Agenda semanal */
+.weekly-events{margin-top:24px;padding:clamp(16px,3vw,28px);background:#071f36f5}
+.weekly-events-kicker{margin:0 0 6px;color:#ffad4d;font-size:.75rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.weekly-events h2{margin:0;font-size:clamp(1.65rem,3.5vw,2.2rem);line-height:1.12}
+.weekly-events-intro{margin:8px 0 20px;color:var(--muted);line-height:1.5}
+.weekly-public-notice{margin:18px 0 0;padding:10px 12px;border-left:3px solid var(--orange);border-radius:8px;background:#18354f;color:#f1f6fb;font-size:.9rem;line-height:1.45}
+.weekly-events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.weekly-card{display:flex;flex-direction:column;overflow:hidden;border-radius:15px;border:1px solid var(--line);background:#102b44}
+.weekly-media{height:165px;overflow:hidden;background:#173950}
+.weekly-media img{display:block;width:100%;height:100%;object-fit:cover}
+.weekly-mesa .weekly-media img{object-position:50% 10%}
+.weekly-dose .weekly-media img{object-position:50% 80%}
+.weekly-quiz-art{background:radial-gradient(ellipse at 50% 70%,#453467 0,#271d40 65%,#211932 100%)}
+.weekly-quiz-art img{box-sizing:border-box;padding:14px 22px;object-fit:contain}
+.weekly-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:16px}
+.weekly-day{display:inline-block;color:#ffbf78;font-size:.73rem;font-weight:850;text-transform:uppercase;letter-spacing:.07em}
+.weekly-card h3{margin:8px 0;font-size:1.25rem;line-height:1.15}
+.weekly-card p{margin:0 0 14px;color:#dce8f3;font-size:.95rem;line-height:1.48}
+.weekly-card .weekly-note{margin-top:-5px;color:var(--muted);font-size:.78rem}
+.weekly-link{margin-top:auto;padding:8px 11px;border:1px solid #ffad4d7a;border-radius:8px;color:#ffcb92;font-size:.85rem;font-weight:750}
+.weekly-link:hover,.weekly-link:focus-visible{background:#ffad4d;color:#071f36}
+@media(max-width:720px){.weekly-events-grid{grid-template-columns:1fr}.weekly-media{height:155px}}
 </style>
 </head>
 
@@ -671,6 +693,43 @@ a{text-decoration:none;color:inherit;}
       <span>Mais jogos, mais histórias, mais mesa.</span>
     </div>
   </footer>
+
+  <section class="card weekly-events" id="eventos-semanais" aria-labelledby="weeklyEventsTitle">
+    <p class="weekly-events-kicker">Na Luderia Carioca</p>
+    <h2 id="weeklyEventsTitle">Agenda semanal</h2>
+    <p class="weekly-events-intro">Uma noite para jogar, outra para testar seus conhecimentos e uma sexta de happy hour.</p>
+    <div class="weekly-events-grid">
+      <article class="weekly-card weekly-mesa">
+        <div class="weekly-media"><img src="assets/mesa-carioca.jpeg" alt="" width="899" height="1599" loading="lazy"></div>
+        <div class="weekly-card-body">
+          <span class="weekly-day">Quarta-feira · 18h</span>
+          <h3>Mesa Carioca</h3>
+          <p>É só chegar e jogar! Veio sozinho? A gente te ajuda a encontrar uma mesa. Nunca jogou? Nossa monitoria ensina e a galera ajuda. Iniciantes e veteranos são bem-vindos.</p>
+          <a class="weekly-link" href="assets/mesa-carioca.jpeg" target="_blank" rel="noopener noreferrer">Ver cartaz da Mesa Carioca</a>
+        </div>
+      </article>
+      <article class="weekly-card">
+        <div class="weekly-media weekly-quiz-art"><img src="assets/lord-of-the-quiz.png" alt="" loading="lazy"></div>
+        <div class="weekly-card-body">
+          <span class="weekly-day">Quinta-feira · 19h</span>
+          <h3>Quiz com Lord of the Quiz</h3>
+          <p>Teste seus conhecimentos numa noite de perguntas de variedades e uma rodada temática. Confira o tema e os ingressos da próxima edição com o organizador.</p>
+          <a class="weekly-link" href="https://lordofthequiz.com.br/eventos/lista/" target="_blank" rel="noopener noreferrer">Consultar agenda do quiz</a>
+        </div>
+      </article>
+      <article class="weekly-card weekly-dose">
+        <div class="weekly-media"><img src="assets/dose-dupla.jpeg" alt="" width="900" height="1600" loading="lazy"></div>
+        <div class="weekly-card-body">
+          <span class="weekly-day">Sexta-feira · 19h às 21h</span>
+          <h3>Dose Dupla</h3>
+          <p>Happy hour com dose dupla de cervejas para começar o fim de semana na Luderia.</p>
+          <p class="weekly-note">18+ · Beba com moderação.</p>
+          <a class="weekly-link" href="assets/dose-dupla.jpeg" target="_blank" rel="noopener noreferrer">Ver cartaz da Dose Dupla</a>
+        </div>
+      </article>
+    </div>
+    <p class="weekly-public-notice"><strong>A casa funciona normalmente para o público geral.</strong> Não é preciso participar dos eventos para visitar a Luderia.</p>
+  </section>
 
 </div>
 
