@@ -151,6 +151,10 @@ a{text-decoration:none;color:inherit;}
 }
 
 .site-intro{margin:0;line-height:1.5;text-align:left}
+@media(max-width:600px){
+  .entry-price{display:block}
+  .entry-price-separator{display:none}
+}
 
 /* GALERIA */
 .gallery{
@@ -541,6 +545,7 @@ a{text-decoration:none;color:inherit;}
   .tournament-notice-copy{min-width:calc(100% - 101px)}
   .tournament-notice-action{width:100%;text-align:center}
   .event-alert{align-items:flex-start;text-align:left}
+  .holiday-alert{text-align:center}
   .event-alert strong{font-size:15px}
   .event-alert span{font-size:13px}
   .event-closed{align-items:flex-start;gap:8px}
@@ -628,7 +633,7 @@ a{text-decoration:none;color:inherit;}
       <p class="site-intro">
         A Luderia Carioca é um <strong>bar de jogos de tabuleiro para todas as idades.</strong> Peça uma bebida, aproveite nossos deliciosos lanches e petiscos e jogue bastante! Não conhece nenhum jogo? Nossa equipe de monitoria vai ajudar você a escolher o melhor para você e sua turma e ainda explica as regras.<br><br>
         <strong>Entrada por pessoa:</strong><br>
-        <strong>R$ 20,00</strong> nos dias de semana&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;<strong>R$ 30,00</strong> aos sábados, domingos e feriados.
+        <span class="entry-price"><strong>R$ 20,00</strong> nos dias de semana</span><span class="entry-price-separator">&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;</span><span class="entry-price"><strong>R$ 30,00</strong> aos sábados, domingos e feriados.</span>
       </p>
 
       <div class="gallery">
