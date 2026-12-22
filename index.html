@@ -359,6 +359,11 @@ a{text-decoration:none;color:inherit;}
 .family-dialog p,.family-dialog ol{line-height:1.55}
 .family-dialog ol{padding-inline-start:1.6em}
 .family-dialog li+li{margin-top:10px}
+.poster-dialog{padding:clamp(14px,4vw,22px)}
+.poster-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.poster-dialog-header h2{margin:0;font-size:clamp(1.1rem,5vw,1.5rem)}
+.poster-dialog-header .btn{min-height:44px}
+.poster-dialog img{display:block;max-width:100%;max-height:calc(100dvh - 132px);width:auto;height:auto;margin-inline:auto;border-radius:8px}
 
 /* MODAL CARDÁPIO */
 #menuModal{
@@ -707,7 +712,7 @@ a{text-decoration:none;color:inherit;}
           <h3>Mesa Carioca</h3>
           <p>É só chegar e jogar! Veio sozinho? A gente te ajuda a encontrar uma mesa. Nunca jogou? Nossa monitoria ensina e a galera ajuda. Iniciantes e veteranos são bem-vindos.</p>
           <p><strong>Entrada gratuita para o evento.</strong></p>
-          <a class="weekly-link" href="assets/mesa-carioca.jpeg" target="_blank" rel="noopener noreferrer">Ver cartaz da Mesa Carioca</a>
+          <a class="weekly-link" href="assets/mesa-carioca.jpeg" aria-haspopup="dialog" aria-controls="eventPoster" data-poster-title="Cartaz da Mesa Carioca" data-poster-alt="Mesa Carioca: mesas abertas para iniciantes e veteranos. Todas as quartas às 18h, na Rua do Catete, 62.">Ver cartaz da Mesa Carioca</a>
         </div>
       </article>
       <article class="weekly-card">
@@ -727,7 +732,7 @@ a{text-decoration:none;color:inherit;}
           <h3>Dose Dupla</h3>
           <p>Happy hour com dose dupla de cervejas para começar o fim de semana na Luderia.</p>
           <p class="weekly-note">18+ · Beba com moderação.</p>
-          <a class="weekly-link" href="assets/dose-dupla.jpeg" target="_blank" rel="noopener noreferrer">Ver cartaz da Dose Dupla</a>
+          <a class="weekly-link" href="assets/dose-dupla.jpeg" aria-haspopup="dialog" aria-controls="eventPoster" data-poster-title="Cartaz da Dose Dupla" data-poster-alt="Happy hour com dose dupla de cervejas todas as sextas, das 19h às 21h. 18+: beba com moderação.">Ver cartaz da Dose Dupla</a>
         </div>
       </article>
     </div>
@@ -748,6 +753,14 @@ a{text-decoration:none;color:inherit;}
   </ol>
   <p><strong>A supervisão e o cumprimento destas orientações são de responsabilidade dos adultos acompanhantes.</strong></p>
   <form method="dialog"><button class="btn" type="submit">Fechar</button></form>
+</dialog>
+
+<dialog id="eventPoster" class="family-dialog poster-dialog" aria-labelledby="eventPosterTitle">
+  <div class="poster-dialog-header">
+    <h2 id="eventPosterTitle">Cartaz do evento</h2>
+    <form method="dialog"><button class="btn" type="submit" autofocus>Fechar</button></form>
+  </div>
+  <img id="eventPosterImage" alt="">
 </dialog>
 
 <!-- MODAL CARDÁPIO -->
@@ -799,6 +812,20 @@ mobileNav.addEventListener("change",()=>closeSiteNav());
 
 document.getElementById("openFamilyRules").addEventListener("click",()=>{
   document.getElementById("familyRules").showModal();
+});
+
+const eventPoster=document.getElementById("eventPoster");
+const eventPosterTitle=document.getElementById("eventPosterTitle");
+const eventPosterImage=document.getElementById("eventPosterImage");
+document.querySelectorAll("[data-poster-title]").forEach(link=>{
+  link.addEventListener("click",event=>{
+    if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof eventPoster.showModal!=="function") return;
+    event.preventDefault();
+    eventPosterTitle.textContent=link.dataset.posterTitle;
+    eventPosterImage.alt=link.dataset.posterAlt;
+    eventPosterImage.src=link.href;
+    eventPoster.showModal();
+  });
 });
 
 function openMenu(){
