@@ -360,9 +360,10 @@ a{text-decoration:none;color:inherit;}
 .family-dialog ol{padding-inline-start:1.6em}
 .family-dialog li+li{margin-top:10px}
 .poster-dialog{padding:clamp(14px,4vw,22px)}
-.poster-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.poster-dialog-header h2{margin:0;font-size:clamp(1.1rem,5vw,1.5rem)}
-.poster-dialog-header .btn{min-height:44px}
+.poster-dialog-header{display:flex;justify-content:flex-end;margin:0 0 4px}
+.poster-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:1.55rem;line-height:1;cursor:pointer}
+.poster-close:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.poster-close:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .poster-dialog img{display:block;max-width:100%;max-height:calc(100dvh - 132px);width:auto;height:auto;margin-inline:auto;border-radius:8px}
 
 /* MODAL CARDÁPIO */
@@ -755,11 +756,10 @@ a{text-decoration:none;color:inherit;}
   <form method="dialog"><button class="btn" type="submit">Fechar</button></form>
 </dialog>
 
-<dialog id="eventPoster" class="family-dialog poster-dialog" aria-labelledby="eventPosterTitle">
-  <div class="poster-dialog-header">
-    <h2 id="eventPosterTitle">Cartaz do evento</h2>
-    <form method="dialog"><button class="btn" type="submit" autofocus>Fechar</button></form>
-  </div>
+<dialog id="eventPoster" class="family-dialog poster-dialog" aria-label="Cartaz do evento">
+  <form class="poster-dialog-header" method="dialog">
+    <button class="poster-close" type="submit" aria-label="Fechar" autofocus>×</button>
+  </form>
   <img id="eventPosterImage" alt="">
 </dialog>
 
@@ -815,13 +815,12 @@ document.getElementById("openFamilyRules").addEventListener("click",()=>{
 });
 
 const eventPoster=document.getElementById("eventPoster");
-const eventPosterTitle=document.getElementById("eventPosterTitle");
 const eventPosterImage=document.getElementById("eventPosterImage");
 document.querySelectorAll("[data-poster-title]").forEach(link=>{
   link.addEventListener("click",event=>{
     if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof eventPoster.showModal!=="function") return;
     event.preventDefault();
-    eventPosterTitle.textContent=link.dataset.posterTitle;
+    eventPoster.setAttribute("aria-label",link.dataset.posterTitle);
     eventPosterImage.alt=link.dataset.posterAlt;
     eventPosterImage.src=link.href;
     eventPoster.showModal();
