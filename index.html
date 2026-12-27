@@ -618,6 +618,13 @@ a{text-decoration:none;color:inherit;}
     </div>
   </div>
 
+  <div id="newYearAlert" class="event-alert holiday-alert" aria-labelledby="newYearAlertTitle">
+    <div>
+      <small>Horário de Ano Novo</small>
+      <strong id="newYearAlertTitle">Não abriremos em 31/12 e 01/01</strong>
+    </div>
+  </div>
+
   <div id="tableAvailability" class="table-availability" role="status" aria-live="polite">
     <strong class="availability-question">TEM MESA?</strong><span class="availability-dot" aria-hidden="true"></span>
     <span class="availability-totals">
@@ -669,8 +676,8 @@ a{text-decoration:none;color:inherit;}
         <div id="mondaySchedule" class="day"><span>Segunda</span><strong>Fechado</strong></div>
         <div id="tuesdaySchedule" class="day"><span>Terça</span><strong>Fechado</strong></div>
         <div class="day"><span>Quarta</span><strong>17h — 23h</strong></div>
-        <div class="day"><span>Quinta</span><strong>17h — 23h</strong></div>
-        <div class="day"><span>Sexta</span><strong>16h — 00h</strong></div>
+        <div id="thursdaySchedule" class="day"><span>Quinta</span><strong>17h — 23h</strong></div>
+        <div id="fridaySchedule" class="day"><span>Sexta</span><strong>16h — 00h</strong></div>
         <div class="day"><span>Sábado</span><strong>14h — 00h</strong></div>
         <div id="sundaySchedule" class="day"><span id="sundayLabel">Domingo</span><strong id="sundayHours">14h — 22h</strong></div>
       </div>
@@ -878,6 +885,26 @@ const decemberOpeningDates=["2026-12-21","2026-12-22","2026-12-28","2026-12-29"]
 const decemberOpeningHours=[17,23];
 const decemberNoticeEnd=decemberOpeningDates[3];
 
+const newYearClosures=[
+  {date:"2026-12-31",label:"31/12",id:"thursdaySchedule",day:"Quinta",hours:"17h — 23h"},
+  {date:"2027-01-01",label:"01/01",id:"fridaySchedule",day:"Sexta",hours:"16h — 00h"}
+];
+
+function isNewYearClosure(today=saoPauloDateKey()){
+  return newYearClosures.some(({date})=>date===today);
+}
+
+function renderNewYearClosures(today){
+  const showNotice=today>="2026-12-27" && today<="2027-01-01";
+  document.getElementById("newYearAlert").classList.toggle("is-visible",showNotice);
+  for(const {label,id,day,hours} of newYearClosures){
+    const row=document.getElementById(id);
+    row.classList.toggle("event-closed",showNotice);
+    row.firstElementChild.textContent=showNotice ? `${day} · ${label}` : day;
+    row.lastElementChild.textContent=showNotice ? "Loja fechada" : hours;
+  }
+}
+
 function renderDecemberOpenings(today){
   const active=today.startsWith("2026-12-") && today<=decemberNoticeEnd;
   document.getElementById("holidayAlert").classList.toggle("is-visible",active);
@@ -938,6 +965,12 @@ function checkOpen(){
 
   const el=document.getElementById("status");
 
+  if(isNewYearClosure(today)){
+    el.textContent="Loja fechada";
+    el.className="status closed";
+    return;
+  }
+
   if(today==="2026-11-29"){
     el.innerHTML="❌ Fechado para evento particular";
     el.className="status closed";
@@ -981,6 +1014,7 @@ function renderRiskItFeature(today){
 renderPrivateEventNotice();
 renderTournamentNotice();
 renderDecemberOpenings(saoPauloDateKey());
+renderNewYearClosures(saoPauloDateKey());
 renderNextQuizEdition();
 renderRiskItFeature(saoPauloDateKey());
 const riskItTimeLeft=Date.parse("2026-12-24T00:00:00-03:00")-Date.now();
@@ -988,10 +1022,20 @@ if(riskItTimeLeft>0 && riskItTimeLeft<=2147483647){
   setTimeout(()=>renderRiskItFeature(saoPauloDateKey()),riskItTimeLeft);
 }
 checkOpen();
+for(const boundary of ["2026-12-31T00:00:00-03:00","2027-01-02T00:00:00-03:00"]){
+  const delay=Date.parse(boundary)-Date.now();
+  if(delay>0 && delay<=2147483647){
+    setTimeout(()=>{
+      renderNewYearClosures(saoPauloDateKey());
+      checkOpen();
+    },delay);
+  }
+}
 setInterval(()=>{
   renderPrivateEventNotice();
   renderTournamentNotice();
   renderDecemberOpenings(saoPauloDateKey());
+  renderNewYearClosures(saoPauloDateKey());
   renderNextQuizEdition();
   renderRiskItFeature(saoPauloDateKey());
   checkOpen();
@@ -1019,6 +1063,7 @@ const db = getFirestore(initializeApp(firebaseConfig));
 let latestSummary = null;
 
 function isAvailabilityWindow(){
+  if(window.isNewYearClosure?.()) return false;
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Sao_Paulo",
     weekday: "short",
